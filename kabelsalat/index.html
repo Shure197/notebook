@@ -31,6 +31,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}[hidden]{display:
 #akt{right:calc(var(--r) + 8px);bottom:22px;width:92px;height:92px;font-size:15px;font-weight:700;border-color:#fff9}#akt.bereit{background:#f2f5faea;color:#0c0e13;border-color:#fff}
 #los{right:calc(var(--r) + 112px);bottom:18px;width:58px;height:58px}#fahr{right:calc(var(--r) + 84px);bottom:104px;width:58px;height:58px}
 #menu{left:var(--r);top:10px;width:46px;height:46px;border-radius:6px}
+#spr{right:calc(var(--r) + 8px);bottom:120px;width:52px;height:52px}#kam,#tab{left:var(--r);width:46px;height:46px;border-radius:6px;font-size:11px}#kam{top:64px}#tab{top:118px}
+#ziel.rot{background:#7c2415e0;border-color:#ff8a6a}.bk{display:block;flex:none;height:7px;border-radius:4px;background:#fff2;overflow:hidden;margin:2px 0 6px}.bk b{display:block;height:100%}.go.kl{min-height:44px;font-size:16px;padding:6px 16px;margin-top:6px}#leit .u p{flex:none}#leit h3{font-size:18px}
 #shopb{left:50%;bottom:12px;transform:translateX(-50%);height:46px;padding:0 20px;border-radius:6px;background:#f2f5fae8;color:#0c0e13;font-weight:700;font-size:17px;border:0;display:flex;gap:9px;align-items:center;position:absolute}
 #shopb b{background:var(--ok);border-radius:20px;min-width:25px;padding:1px 7px;font-size:15px}
 #stick{width:112px;height:112px;border-radius:50%;border:2px solid #fff4;background:#fff1;margin:-56px}#stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:#fffa}
@@ -39,9 +41,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}[hidden]{display:
 #mini{left:50%;top:50%;transform:translate(-50%,-50%);width:170px;height:170px}#mini p{position:absolute;left:-60px;right:-60px;top:100%;text-align:center;font-weight:700;margin:4px 0;text-shadow:0 1px 5px #000}
 .blatt{position:absolute;inset:0;background:#10131df7;display:flex;flex-direction:column;padding:12px var(--r) 0;z-index:3}
 .blatt header{display:flex;align-items:center;gap:10px;margin-bottom:10px}h2{margin:0;font-weight:700;font-size:24px;line-height:1.1}
-.tabs{display:flex;gap:6px;flex:1;justify-content:center}.tabs button{height:42px;padding:0 14px;border-radius:6px;background:#1d212b;font-weight:700}.tabs .an{background:var(--hell);color:#10131d}
+.tabs{display:flex;gap:6px;flex:1;justify-content:center}.tabs button{height:42px;padding:0 10px;border-radius:6px;background:#1d212b;font-weight:700}.tabs .an{background:var(--hell);color:#10131d}
 .x{width:44px;height:44px;border-radius:6px;background:#1d212b;font-weight:700;font-size:20px;flex:none}
-#liste{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:9px;align-content:start;padding-bottom:20px;touch-action:pan-x pan-y}
+#liste,#lliste{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:9px;align-content:start;padding-bottom:20px;touch-action:pan-x pan-y}
 .u{background:#181b23;border:1px solid #ffffff14;border-radius:8px;padding:11px 13px;text-align:left;display:flex;flex-direction:column;gap:3px;min-height:122px;touch-action:pan-x pan-y}.u h3{margin:0;font-size:17px;font-weight:700;display:flex;justify-content:space-between;gap:6px}.u h3 span{font-size:13px;color:var(--leise);font-weight:500;white-space:nowrap}.u p{margin:0;flex:1;font-size:14px;color:#d6deef}.u em{font-style:normal;font-weight:700;color:var(--leise)}
 .u.kann{background:#20252f;border-color:#58c98b99}.u.kann em{color:#7fdca8}.u.zu{opacity:.5}
 #start,#mod{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(#10131d55,#10131dd0);z-index:4;text-align:center;padding:14px}
@@ -57,14 +59,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}[hidden]{display:
 <div class="h" style="inset:0;background:radial-gradient(ellipse at center,transparent 55%,#0008)"></div><div class="h" id="kreuz"></div><div class="h g" id="hin" hidden></div><div class="h" id="pfeil" hidden><svg width="38" height="38" viewBox="0 0 40 40"><path d="M20 3L35 33L20 26L5 33z" fill="#ffb02e" stroke="#10131d" stroke-width="2.500"/></svg><span></span></div>
 <div class="h" id="karte"></div><div class="h nurt" id="stick" hidden><i></i></div>
 <button class="t" id="menu" aria-label="Menü"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<button class="t nurt" id="los" hidden>Ablegen</button><button class="t nurt" id="fahr" hidden>Roller</button><button class="t nurt" id="akt">Greifen</button>
+<button class="t nurt" id="los" hidden>Ablegen</button><button class="t nurt" id="fahr" hidden>Roller</button><button class="t nurt" id="spr" hidden>Sprung</button><button class="t" id="kam" hidden>Wärme</button><button class="t" id="tab" hidden>Tablet</button><button class="t nurt" id="akt">Greifen</button>
 <button id="shopb"><span class="pc"><kbd>B</kbd></span>Shop<b hidden></b></button>
 <div class="h" id="toast" role="status"></div><div class="h" id="gross"></div>
 <div class="h" id="mini" hidden><svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="66" fill="none" stroke="#10131dd0" stroke-width="22"/><path id="mz" fill="none" stroke="#3ddc7a" stroke-width="20"/><path id="mn" stroke="#fff" stroke-width="7" stroke-linecap="round"/><text id="mt" x="85" y="95" text-anchor="middle" fill="#fff" font-size="30" font-weight="600"></text></svg><p></p></div>
 </div>
 <section class="blatt" id="shop" hidden><header><h2 id="sg"></h2><div class="tabs"></div><button class="x" aria-label="Schließen">✕</button></header><div id="liste"></div></section>
+<section class="blatt" id="leit" hidden><header><h2>Leitstand</h2><div class="tabs" id="ltabs"></div><button class="x" id="lx" aria-label="Schließen">✕</button></header><div id="lliste"></div></section>
 <div id="mod" hidden><div></div></div>
-<div id="start"><div><h1>Kabelsalat</h1><p>Das Internet liegt auf einem Haufen. Zieh die Kabel heraus, steck sie ein und bring die Welt wieder online.</p><button class="go" id="los1">Spielen</button><p class="tch">Links ziehen: laufen. Rechts ziehen: umsehen. Stecker antippen: greifen.</p><p class="pc"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> laufen, Maus umsehen, Klick oder <kbd>E</kbd> greifen und stecken, <kbd>Q</kbd> ablegen, <kbd>B</kbd> Shop, <kbd>F</kbd> Roller</p></div></div>
+<div id="start"><div><h1>Kabelsalat</h1><p>Das Internet liegt auf einem Haufen. Zieh die Kabel heraus, steck sie ein und bring die Welt wieder online.</p><button class="go" id="los1">Spielen</button><p class="tch">Links ziehen: laufen. Rechts ziehen: umsehen. Stecker antippen: greifen.</p><p class="pc"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> laufen, Maus umsehen, Klick oder <kbd>E</kbd> greifen und stecken, <kbd>Q</kbd> ablegen, <kbd>B</kbd> Shop, <kbd>F</kbd> Fahrzeug, <kbd>Leertaste</kbd> springen, <kbd>T</kbd> Wärmekamera, <kbd>L</kbd> Tablet</p></div></div>
 </div>
-<script src="three.min.js"></script><script src="daten.js"></script><script src="welt.js"></script><script src="spiel.js"></script>
+<script src="three.min.js"></script><script src="daten.js"></script><script src="welt.js"></script><script src="technik.js"></script><script src="spiel.js"></script>
 </body></html>
