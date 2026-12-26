@@ -152,11 +152,11 @@ function bild(dt){const b=Math.sin(P.geh*3.1)*.028;if(an){kam.position.set(P.p.x
  const rp=ring.userData.p;ring.visible=an&&!!rp;if(rp){ring.position.copy(rp);ring.scale.setScalar(1.15+Math.sin(zeit*8)*.18);ring.lookAt(kam.position)}
  const zn=naechste,fu=zn&&(L('strahl')||S.done<3);saeule.visible=an&&!!zn&&(L('strahl')>1||S.done<3);if(saeule.visible){saeule.position.copy(zn.r.C).addScaledVector(zn.r.nv,.9).setY(7);saeule.material.color.set(zn.r.col)}
  const pf=$('#pfeil');pf.hidden=!fu&&!wz||!!P.steg;if(!pf.hidden){const v=(wz?wz.p.clone():zn.r.C.clone().addScaledVector(zn.r.nv,1.2)).sub(P.p),a=Math.atan2(-v.x,-v.z)-P.yaw;pf.firstChild.style.transform=`rotate(${-a}rad)`;txt(pf.lastChild,`${wz?wz.k:zn.r.code}, ${Math.round(Math.hypot(v.x,v.z))} m`)}
- leben(dt,zeit);ausgabe(dt)}
+ leben(dt,zeit);schirmBild(dt);ausgabe(dt)}
 let last=0,lang=0;function frame(t){requestAnimationFrame(frame);const roh=(t-last)/1000||0,dt=Math.min(.1,roh);last=t;if(an||!$('#start').hidden){if(an&&$('#mod').hidden)schritt(dt);else{zeit+=dt;flugLauf(dt)}if(mini)miniLauf(dt);if($('#shop').hidden&&$('#leit').hidden)bild(dt)}
  if(an){if((uT+=dt)>.08){uT=0;anzeige()}if((sT+=roh)>6){sT=0;speicher();if((frame.n=(frame.n||0)+1)%6===0)wolke()}}
  if(tT>0&&(tT-=dt)<=0)$('#toast').style.opacity=0;if(gT>0&&(gT-=dt)<=0)$('#gross').style.opacity=0;
- lang=lang*.95+Math.min(.1,roh)*.05;if(an&&zeit>6&&lang>.027&&(guete>1||spiegel.an)){if(guete<=1.5&&spiegel.an)spiegel.an=false;else guete-=.25;lang=.016;groesse()}}
+ lang=lang*.95+Math.min(.1,roh)*.05;if(an&&zeit>6&&lang>.027&&(guete>1||post.an)){if(guete>1.5)guete-=.25;else if(post.ao)post.ao=false;else if(spiegel.an)spiegel.an=false;else if(guete>1)guete-=.25;else post.an=false;lang=.016;groesse()}}
 function los(){audio();$('#start').hidden=true;$('#hud').hidden=false;an=true;ziele();if($('#mod').hidden)fang()}$('#los1').onclick=los;
 let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=Date.now();speicher();wolke();lass()}else if(hid){weg0((Date.now()-hid)/1000);hid=0}});addEventListener('pagehide',speicher);
 const loslassen=()=>frei0();
